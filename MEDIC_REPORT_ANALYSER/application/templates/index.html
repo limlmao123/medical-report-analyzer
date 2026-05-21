@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MEDIC REPORT ANALYSER</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="/static/css/style.css" rel="stylesheet"/>
+</head>
+<body data-page="home">
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container py-2">
+<a class="navbar-brand d-flex align-items-center gap-3 text-decoration-none" href="/index.html">
+<div class="brand-badge"><i class="bi bi-capsule-pill"></i></div>
+<div>
+<div class="brand-title">MEDIC REPORT ANALYSER</div>
+<div class="small text-muted" data-i18n="navTagline">AI-assisted educational support for medical reports</div>
+</div>
+</a>
+<div class="top-nav-links ms-auto me-4">
+<a class="top-link active" data-i18n="home" data-page="home" href="/index.html">Home</a>
+<a class="top-link" data-i18n="future" data-page="future" href="/future.html">Future</a>
+<a class="top-link" data-i18n="about" data-page="about" href="/about.html">About</a>
+<a class="top-link" data-i18n="profile" data-page="profile" href="/profile.html">Profile</a>
+</div>
+<div class="d-flex align-items-center gap-2 me-3 flex-wrap justify-content-end">
+<button class="lang-btn active" data-lang="en" data-lang-btn="">EN</button>
+<button class="lang-btn" data-lang="zh" data-lang-btn="">中文</button>
+<button class="lang-btn" data-lang="ms" data-lang-btn="">BM</button>
+</div>
+<a class="btn p-0 border-0 bg-transparent text-decoration-none" href="/profile.html" title="Profile">
+<div class="profile-chip" id="homeUserChip"><i class="bi bi-person-fill"></i></div>
+</a>
+</div></nav>
+<main class="container my-4">
+<section class="soft-card hero p-4 p-lg-5 mb-4">
+<div class="row align-items-center g-4">
+<div class="col-lg-7">
+<div class="hero-pill mb-3"><i class="bi bi-shield-check"></i><span data-i18n="hero_badge">Offline-ready healthcare AI concept</span></div>
+<h1 class="display-5 fw-bold mb-3" data-i18n="hero_title">Turn lab reports into clear summaries and safe guidance.</h1>
+<p class="lead mb-4 text-secondary" data-i18n="hero_subtitle">Upload a report, paste extracted text, and let the analyser explain the results in simple language. It can also suggest general health precautions and flag cases that need a clinic or hospital visit.</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+<button class="btn btn-green px-4" id="jumpUploadBtn"><i class="bi bi-upload me-2"></i><span data-i18n="start_now">Start analysing</span></button>
+<button class="btn btn-outline-green px-4" id="demoBtn"><i class="bi bi-lightning-charge me-2"></i><span data-i18n="load_demo">Load demo report</span></button>
+</div>
+<div class="d-flex flex-wrap gap-2">
+<span class="badge rounded-pill badge-soft px-3 py-2" data-i18n="privacy_chip">Guest data is not saved</span>
+<span class="badge rounded-pill badge-soft px-3 py-2" data-i18n="offline_chip">Works as a local-style prototype</span>
+<span class="badge rounded-pill badge-soft px-3 py-2" data-i18n="multi_lang_chip">English • 中文 • Bahasa Melayu</span>
+</div>
+</div>
+<div class="col-lg-5">
+<div class="soft-card-sm p-4 h-100">
+<div class="d-flex justify-content-between align-items-start mb-3">
+<div>
+<div class="small-label" data-i18n="today_view">Today</div>
+<h5 class="panel-title mb-1" data-i18n="hero_panel_title">Patient-friendly AI report flow</h5>
+<div class="subtle" data-i18n="hero_panel_subtitle">Two outputs: summary and recommendation</div>
+</div>
+<div class="badge rounded-pill badge-soft" id="metricOffline">0%</div>
+</div>
+<div class="row g-3">
+<div class="col-6"><div class="metric"><div class="value" id="metricReports">0</div><div class="label" data-i18n="metric_reports">Reports checked</div></div></div>
+<div class="col-6"><div class="metric"><div class="value" id="metricFlags">0</div><div class="label" data-i18n="metric_flags">Risk flags</div></div></div>
+<div class="col-6"><div class="metric"><div class="value" id="metricVoice">3</div><div class="label" data-i18n="metric_voice">Voice modes</div></div></div>
+<div class="col-6"><div class="metric"><div class="value" id="metricOffline2">0%</div><div class="label" data-i18n="metric_offline">Guest privacy</div></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="row g-4 align-items-start">
+<div class="col-lg-8">
+<div class="soft-card p-4 mb-4 section-anchor" id="uploadSection">
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+<div>
+<div class="small-label" data-i18n="upload_label">Report intake</div>
+<h4 class="panel-title mb-1" data-i18n="upload_title">Upload a medical laboratory report</h4>
+<div class="subtle" data-i18n="upload_subtitle">You may upload a TXT, CSV, or PDF file. The text box is optional when a file is selected.</div>
+</div>
+<div class="text-start">
+<div class="small-label" data-i18n="account_label">Session</div>
+<div class="fw-bold" id="sessionCardName">Guest</div>
+<div class="subtle" id="sessionCardEmail">Guest mode</div>
+<div class="subtle small" id="sessionCardHint"></div>
+</div>
+</div>
+<div class="recovery-banner p-3 mb-3 d-none" id="recoveryBanner">
+<div class="d-flex align-items-start gap-3">
+<div class="fs-4 accent"><i class="bi bi-arrow-repeat"></i></div>
+<div class="flex-grow-1">
+<div class="fw-bold mb-1" data-i18n="recovery_title">Previous report found</div>
+<div class="subtle mb-2" data-i18n="recovery_text" id="recoveryText">Because you are signed in, the system can link this report with your last case.</div>
+<div class="form-check">
+<input class="form-check-input" id="recoveredCheck" type="checkbox"/>
+<label class="form-check-label fw-semibold" data-i18n="recovered_check" for="recoveredCheck">I have fully recovered from my last case</label>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3">
+<div class="col-xl-6">
+<label class="form-label fw-bold" data-i18n="file_label">Select file</label>
+<div class="dropzone" id="dropzone">
+<input accept=".txt,.csv,.pdf,.png,.jpg,.jpeg,.webp" class="form-control d-none" id="reportFile" type="file"/>
+<div class="mb-2"><i class="bi bi-file-earmark-medical"></i></div>
+<div class="fw-bold mb-1" data-i18n="drop_title">Drop a file here or browse</div>
+<div class="subtle" data-i18n="drop_subtitle">TXT, CSV, or PDF</div>
+<div class="mt-3">
+<button class="btn btn-outline-green btn-sm px-3" id="chooseFileBtn"><i class="bi bi-folder2-open me-1"></i><span data-i18n="choose_file">Browse files</span></button>
+</div>
+</div>
+<div class="mt-2 small subtle" id="fileName">No file selected</div>
+</div>
+<div class="col-xl-6">
+<label class="form-label fw-bold" data-i18n="text_label">Or paste extracted report text</label>
+<textarea class="form-control" data-i18n-placeholder="paste_placeholder" id="reportInput" placeholder="Example: White Blood Cell 3.7 x10^9/L (4.0 - 11.0)..." rows="9"></textarea>
+<div class="small subtle mt-2" id="fileHint"></div>
+</div>
+</div>
+<div class="d-flex flex-wrap gap-2 mt-3">
+<button class="btn btn-outline-green" data-demo="sample"><i class="bi bi-file-earmark-text me-2"></i><span data-i18n="demo_sample">Sample report</span></button>
+<button class="btn btn-outline-green" data-demo="blood"><i class="bi bi-droplet me-2"></i><span data-i18n="demo_blood">Blood test demo</span></button>
+<button class="btn btn-outline-green" data-demo="liver"><i class="bi bi-virus2 me-2"></i><span data-i18n="demo_liver">Liver test demo</span></button>
+<button class="btn btn-outline-green" data-demo="kidney"><i class="bi bi-cpu me-2"></i><span data-i18n="demo_kidney">Kidney test demo</span></button>
+<button class="btn btn-green ms-auto" id="analyzeBtn"><i class="bi bi-cpu-fill me-2"></i><span data-i18n="analyse_report">Analyse report</span></button>
+</div>
+</div>
+<div class="row g-4 mb-4 d-none" id="resultsSection">
+<div class="col-md-6">
+<div class="soft-card result-box p-4 h-100">
+<div class="d-flex justify-content-between align-items-center mb-2">
+<div>
+<div class="small-label" data-i18n="output1">Summary</div>
+<h5 class="mb-0 panel-title" data-i18n="medical_summary">Medical summary</h5>
+</div>
+<span class="badge rounded-pill badge-soft" id="summaryRisk">Normal</span>
+</div>
+<p class="subtle mb-3" id="summaryMeta"></p>
+<ul class="result-list mb-0" id="summaryList"></ul>
+</div>
+</div>
+<div class="col-md-6">
+<div class="soft-card result-box p-4 h-100">
+<div class="d-flex justify-content-between align-items-center mb-2">
+<div>
+<div class="small-label" data-i18n="output2">Recommendation</div>
+<h5 class="mb-0 panel-title" data-i18n="healthcare_recommendation">Healthcare recommendation</h5>
+</div>
+<span class="badge rounded-pill badge-soft" id="recommendTone">Supportive</span>
+</div>
+<p class="subtle mb-3" id="recommendMeta"></p>
+<ul class="result-list mb-0" id="recommendList"></ul>
+</div>
+</div>
+</div>
+<div class="soft-card p-4 mb-4 d-none" id="voiceSection">
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+<div>
+<div class="small-label" data-i18n="voice_label">Voice explanation</div>
+<h4 class="panel-title mb-1" data-i18n="voice_title">Read the report aloud</h4>
+<div class="subtle" data-i18n="voice_subtitle">Helpful for elderly users or anyone who prefers listening instead of reading.</div>
+</div>
+<div class="d-flex flex-wrap gap-2">
+<button class="btn btn-outline-green" id="readSummaryBtn"><i class="bi bi-volume-up me-2"></i><span data-i18n="read_summary">Read summary</span></button>
+<button class="btn btn-outline-green" id="readAdviceBtn"><i class="bi bi-megaphone me-2"></i><span data-i18n="read_advice">Read advice</span></button>
+<button class="btn btn-outline-green" id="stopVoiceBtn"><i class="bi bi-stop-circle me-2"></i><span data-i18n="stop_voice">Stop</span></button>
+</div>
+</div>
+<div class="form-check form-switch">
+<input class="form-check-input" id="elderMode" type="checkbox"/>
+<label class="form-check-label fw-semibold" data-i18n="elder_mode" for="elderMode">Use slower voice for elderly users</label>
+</div>
+</div>
+<div class="soft-card p-4">
+<div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+<div>
+<div class="small-label" data-i18n="account_panel_label">Account</div>
+<h4 class="panel-title mb-1" data-i18n="guest_title">Start without signing in</h4>
+</div>
+<a class="btn btn-green" data-i18n="sign_in" href="/profile.html" id="signInHomeBtn">Sign in</a>
+</div>
+<p class="mb-0 subtle" data-i18n="guest_desc">You can analyse a report right away. Guests do not keep history after the page is closed.</p>
+</div>
+</div>
+<div class="col-lg-4">
+<div class="sticky-col">
+<div class="soft-card p-4 mb-4" id="accountStateCard">
+<div class="small-label" data-i18n="account_panel_label">Account</div>
+<h4 class="panel-title mb-2" id="accountCardName">Guest</h4>
+<p class="subtle mb-2" id="accountCardEmail">Guest mode</p>
+<button class="btn btn-green w-100 mb-2" data-i18n="sign_in" id="accountCardBtn">Sign in</button>
+<p class="small text-muted mb-0" id="accountCardHint"></p>
+</div>
+<div class="soft-card p-4 mb-4">
+<div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+<div>
+<div class="small-label" data-i18n="history_label">Search history</div>
+<h4 class="panel-title mb-1" data-i18n="history_title">Chat-style report history</h4>
+<div class="subtle" data-i18n="history_subtitle">Open previous reports, compare them, and continue from the last saved case.</div>
+</div>
+<i class="bi bi-chat-left-text fs-2 accent"></i>
+</div>
+<input class="form-control mb-3" data-i18n-placeholder="history_search" id="historySearch" placeholder="Search history" type="search"/>
+<div class="history-list pe-1" id="historyList"></div>
+<div class="subtle small mt-3" data-i18n="history_empty" id="historyEmpty">No saved history yet. Signed-in users will see their past reports here.</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="container pb-4 pt-2">
+<div class="footer-note text-center" data-i18n="footer_note">MEDIC REPORT ANALYSER • AI-assisted educational support for medical report understanding</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/home.js"></script>
+</body>
+</html>

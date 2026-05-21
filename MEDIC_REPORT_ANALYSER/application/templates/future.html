@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Future - MEDIC REPORT ANALYSER</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="/static/css/style.css" rel="stylesheet">
+</link></head>
+<body data-page="future">
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container py-2">
+<a class="navbar-brand d-flex align-items-center gap-3 text-decoration-none" href="/index.html">
+<div class="brand-badge"><i class="bi bi-capsule-pill"></i></div>
+<div>
+<div class="brand-title">MEDIC REPORT ANALYSER</div>
+<div class="small text-muted" data-i18n="navTagline">AI-assisted educational support for medical reports</div>
+</div>
+</a>
+<div class="top-nav-links ms-auto me-4">
+<a class="top-link" data-i18n="home" data-page="home" href="/index.html">Home</a>
+<a class="top-link active" data-i18n="future" data-page="future" href="/future.html">Future</a>
+<a class="top-link" data-i18n="about" data-page="about" href="/about.html">About</a>
+<a class="top-link" data-i18n="profile" data-page="profile" href="/profile.html">Profile</a>
+</div>
+<div class="d-flex align-items-center gap-2 me-3 flex-wrap justify-content-end">
+<button class="lang-btn active" data-lang="en" data-lang-btn="">EN</button>
+<button class="lang-btn" data-lang="zh" data-lang-btn="">中文</button>
+<button class="lang-btn" data-lang="ms" data-lang-btn="">BM</button>
+</div>
+<a class="btn p-0 border-0 bg-transparent text-decoration-none" href="/profile.html" title="Profile">
+<div class="profile-chip" id="homeUserChip"><i class="bi bi-person-fill"></i></div>
+</a>
+</div></nav>
+<main class="container my-4">
+<section class="page-card p-4 p-lg-5 mb-4 nav-page-hero">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+<div>
+<div class="small-label" data-i18n="doctor_label">Future idea</div>
+<h1 class="fw-bold mb-1" data-i18n="doctor_title">Doctor dashboard preview</h1>
+<p class="subtle mb-0" data-i18n="doctor_subtitle">A simple triage view for clinics and care teams.</p>
+</div>
+<a class="btn btn-outline-green" href="/index.html"><i class="bi bi-arrow-left me-1"></i><span data-i18n="back_to_analyser">Back to analyser</span></a>
+</div>
+</section>
+<section class="row g-4">
+<div class="col-12">
+<div class="soft-card p-4 mb-4">
+<div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+<div>
+<div class="small-label" data-i18n="doctor_preview">Concept only</div>
+<h4 class="panel-title mb-1" data-i18n="doctor_title">Doctor dashboard preview</h4>
+<p class="subtle mb-0" id="futureSummary" data-i18n="future_page_note">Future idea and doctor dashboard preview.</p>
+</div>
+<span class="badge rounded-pill badge-warn" data-i18n="doctor_preview">Concept only</span>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-md-3"><div class="metric"><div class="value" id="dashPatients">0</div><div class="label" data-i18n="dash_patients">Patients</div></div></div>
+<div class="col-md-3"><div class="metric"><div class="value" id="dashUrgent">0</div><div class="label" data-i18n="dash_urgent">Urgent</div></div></div>
+<div class="col-md-3"><div class="metric"><div class="value" id="dashFollowUp">0</div><div class="label" data-i18n="dash_followup">Follow-up</div></div></div>
+<div class="col-md-3"><div class="metric"><div class="value" id="dashLanguage">3</div><div class="label" data-i18n="dash_lang">Languages</div></div></div>
+</div>
+<div class="table-responsive soft-card-sm p-2">
+<table class="table align-middle mb-0">
+<thead>
+<tr>
+<th data-i18n="table_patient">Case</th>
+<th data-i18n="table_status">Status</th>
+<th data-i18n="table_followup">Action</th>
+<th data-i18n="table_lang">Lang</th>
+</tr>
+</thead>
+<tbody id="dashboardRows"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="row g-4 mt-1">
+  <div class="col-md-4">
+    <div class="soft-card p-4 h-100">
+      <div class="small-label" data-i18n="future_card_1_title">Doctor dashboard</div>
+      <h5 class="panel-title mb-2" data-i18n="future_card_1_title">Doctor dashboard</h5>
+      <p class="subtle mb-0" data-i18n="future_card_1_body">A clinic view for triage, urgency, and follow-up tracking.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="soft-card p-4 h-100">
+      <div class="small-label" data-i18n="future_card_2_title">Voice explanation</div>
+      <h5 class="panel-title mb-2" data-i18n="future_card_2_title">Voice explanation</h5>
+      <p class="subtle mb-0" data-i18n="future_card_2_body">Read the report aloud for elderly users and accessibility.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="soft-card p-4 h-100">
+      <div class="small-label" data-i18n="future_card_3_title">Privacy-first AI</div>
+      <h5 class="panel-title mb-2" data-i18n="future_card_3_title">Privacy-first AI</h5>
+      <p class="subtle mb-0" data-i18n="future_card_3_body">Local-style processing with signed-in report history.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="container pb-4 pt-2">
+<div class="footer-note text-center" data-i18n="footer_note">MEDIC REPORT ANALYSER • AI-assisted educational support for medical report understanding</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/future.js"></script>
+</body>
+</html>
